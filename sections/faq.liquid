@@ -1,0 +1,23 @@
+<section class="wrap band split" id="faq">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div>
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.title | escape }}</summary>
+        <p>{{ block.settings.answer | escape | newline_to_br }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"Repair questions",
+  "settings":[{"type":"text","id":"heading","label":"Heading","default":"Common questions."}],
+  "blocks":[
+    {"name":"Question","type":"question","settings":[
+      {"type":"text","id":"title","label":"Question"},
+      {"type":"textarea","id":"answer","label":"Answer"}
+    ]}
+  ]
+}
+{% endschema %}

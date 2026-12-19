@@ -1,0 +1,202 @@
+* { box-sizing: border-box }
+:root { --ink: #171719; --soft: #f5f5f7; --muted: #57575e; --line: #dedee2; --bar: 76px }
+html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100% }
+body { margin: 0; font: 16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; color: var(--ink); letter-spacing: -.018em }
+[hidden] { display: none !important }
+a { color: inherit; text-decoration: none }
+button, input, select, textarea { color: inherit; font: inherit; letter-spacing: inherit }
+button { background: none; border: 0; cursor: pointer; padding: 0 }
+button:disabled { cursor: default; opacity: .45 }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+img, svg { display: block; max-width: 100% }
+p, h1, h2, h3 { margin: 0 }
+h1, h2, h3 { font-weight: 600; line-height: 1.09 }
+h1, h2 { font-size: clamp(34px,3.2vw,56px); letter-spacing: -.055em }
+h3 { font-size: clamp(19px,1.55vw,26px); letter-spacing: -.035em }
+.wrap { width: min(85%, 1340px); margin: 0 auto }
+.band { padding: clamp(48px,4.6vw,78px) 0 }
+.band p, .contact p { font-size: 17px; color: var(--muted); margin-top: 10px }
+.bar,.brand,nav,.actions,.line,.legal,.pill,.link { display: flex; align-items: center }
+.bar,.line { justify-content: space-between; gap: 16px }
+.actions { gap: 24px }
+.pill,.link { display: inline-flex; justify-content: center; font-weight: 500; white-space: nowrap }
+.pill { color: white; background: var(--blue); border-radius: 40px; min-height: 52px; padding: 12px 25px; font-size: 17px; gap: 14px; transition: filter .2s }
+.pill:hover { filter: brightness(.88) }
+.link { color: var(--blue); gap: 6px }
+.link:hover,.service:hover .link,footer a:not(.pill):hover,.row a:hover { text-decoration: underline; text-underline-offset: .17em }
+
+/* Store navigation */
+.skip { position: fixed; top: -100px; background: white; z-index: 10; padding: 10px }
+.skip:focus { top: 6px }
+.site-header { position: sticky; top: 0; background: #fffffff2; backdrop-filter: blur(20px); z-index: 5 }
+.bar { height: var(--bar) }
+.brand { gap: 8px; font-weight: 750; font-size: clamp(16px,1.4vw,23px); letter-spacing: -.055em; line-height: 1; white-space: nowrap }
+.mark { width: 33px; flex-shrink: 0 }
+.shop-logo { width: auto; max-width: 215px; height: auto; max-height: 46px }
+nav { font-size: 15px; gap: clamp(22px,2.65vw,46px); font-weight: 500 }
+nav a:hover,.cart-link:hover { color: var(--blue) }
+.menu { display: none }
+.compact { min-height: 39px; font-size: 14px; padding: 8px 20px; background: var(--ink) }
+.compact:hover { background: #36363a }
+.cart-link { white-space: nowrap; font-size: 14px }
+
+/* Hero */
+.hero { background: #eeeff4; overflow: hidden }
+.hero-grid { min-height: clamp(490px,41.5vw,680px); display: grid; grid-template-columns: 46% 54%; align-items: center; padding: 52px 0 }
+.hero-copy { position: relative; z-index: 1 }
+.hero h1 { font-size: clamp(62px,6.1vw,98px); line-height: .99; letter-spacing: -.068em; margin-left: -.045em }
+.hero h1 span { color: var(--blue) }
+.hero p { max-width: 21em; color: #53545b; font-size: clamp(18px,1.55vw,25px); letter-spacing: -.025em; line-height: 1.4; margin: 24px 0 33px }
+.hero .actions { gap: 29px; font-size: 17px }
+.hero-image { width: 108%; max-width: none; height: auto; margin-left: -1% }
+.exploded { mask-image: linear-gradient(90deg,transparent,black 4.5%,black 96%,transparent), linear-gradient(0deg,transparent,black 5%,black 99.1%,transparent); mask-composite: intersect }
+
+/* Repair categories */
+.devices,.services { display: grid; gap: clamp(12px,1.22vw,20px); margin-top: 34px }
+.devices { grid-template-columns: repeat(6,minmax(0,1fr)) }
+.device { background: var(--soft); text-align: center; font-weight: 600; font-size: clamp(16px,1.28vw,22px); letter-spacing: -.034em; border-radius: 22px; padding: 14% 4% 13%; transition: background-color .25s }
+.device img { width: 74%; margin: 0 auto 12%; height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s }
+.device:hover { background: #eeeff3 }
+.device:hover img { transform: scale(1.06) }
+#devices .link { font-size: 16px }
+#repairs { padding-top: 32px }
+.services { grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)) }
+.service { display: flex; flex-direction: column; padding: 27px 0; border-top: 1px solid var(--line) }
+.service-icon { color: var(--blue); margin-bottom: 21px }
+.service p { margin: 12px 8px 20px 0 }
+.service .link { margin-top: auto; align-self: flex-start }
+.service .link span { font-size: 23px }
+.process,.split { display: grid; grid-template-columns: 1fr 1fr; gap: 7% }
+.process { align-items: center; padding-top: 0 }
+.photo { height: 100%; min-height: 420px; position: relative }
+.photo img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; border-radius: 28px }
+.process ol { list-style: none; counter-reset: steps; padding: 0; margin: 34px 0; display: grid; gap: 26px }
+.process li { position: relative; padding-left: 52px; counter-increment: steps }
+.process li:before { position: absolute; top: -5px; left: 0; content: counter(steps); border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; background: var(--soft); color: var(--blue); font-weight: 600 }
+.process p { margin-top: 7px }
+#faq { border-top: 1px solid var(--line); grid-template-columns: 38% 1fr }
+details { border-bottom: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; font-size: 20px; letter-spacing: -.03em; font-weight: 550; padding: 20px 0 }
+summary::-webkit-details-marker { display: none }
+summary:after { content: '+'; font-size: 24px; font-weight: 400 }
+details[open] summary:after { content: '−' }
+#faq p { margin: 0 24px 22px 0 }
+footer { background: var(--soft) }
+.contact { padding: 60px 0 }
+.contact .link { font-size: 18px; display: flex; width: fit-content; margin-top: 14px; white-space: normal; overflow-wrap: anywhere }
+.contact .actions .link { margin-top: 0 }
+.legal { border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); gap: 18px; flex-wrap: wrap; padding: 25px 0 }
+.legal a:last-child { margin-left: auto }
+
+/* Native Shopify contact form and optional catalog */
+dialog { color: var(--ink); border: 0; padding: 0; width: min(94%,540px); position: static }
+dialog:modal { position: fixed; border-radius: 26px; max-width: 96%; max-height: 94dvh; overscroll-behavior: contain }
+dialog::backdrop { background: #0b11235e; backdrop-filter: blur(5px) }
+body:has(dialog:modal) { overflow: hidden }
+.sheet { padding: 40px; position: relative }
+.shop-name { font-weight: 700; font-size: 13px; letter-spacing: -.015em; color: var(--muted) }
+.close { position: absolute; top: 22px; right: 22px; font-size: 25px; line-height: 32px; background: var(--soft); border-radius: 50%; width: 34px; height: 34px }
+.sheet h2 { font-size: 36px; margin: 12px 0 }
+fieldset { padding: 0; margin: 0; border: none; min-width: 0 }
+fieldset + fieldset { margin-top: 22px }
+[hidden] + fieldset { margin-top: 0 }
+legend { color: var(--muted); padding: 0 }
+label { display: block; margin-top: 16px; font-weight: 600; font-size: 15px }
+label span { font-weight: 400; color: var(--muted) }
+input, select, textarea { display: block; border: 1px solid #b5b5ba; color: var(--ink); border-radius: 12px; background: white; padding: 11px 13px; margin-top: 6px; width: 100%; font-size: 16px }
+textarea { resize: vertical }
+.sheet .pill { margin-top: 24px; width: 100%; min-height: 48px }
+.sheet .actions { margin-top: 24px; justify-content: space-between }
+.sheet .actions .pill { margin: 0; width: auto }
+.errors { color: #9d2519 }
+.recap,.success { background: var(--soft); padding: 14px; margin: 15px 0; border-radius: 12px; overflow-wrap: anywhere }
+.product-image { width: 100%; height: auto; border-radius: 22px }
+.band form,.row { margin: 25px 0 }
+.row { border-bottom: 1px solid var(--line); padding-bottom: 18px; flex-wrap: wrap }
+.row input { width: 84px }
+.band form .pill { margin-top: 18px }
+.band form .actions { margin-top: 22px }
+.band form .actions .pill { margin-top: 0 }
+.band p + .pill { margin-top: 22px }
+
+@media (max-width: 1160px) {
+  .wrap { width: 90% }
+  .hero-grid { grid-template-columns: 48% 52% }
+  .hero h1 { font-size: 6.65vw }
+  .hero p { max-width: 94% }
+  .devices { gap: 12px }
+  .services { grid-template-columns: 1fr 1fr; gap: 12px 30px }
+  .bar .actions { gap: 14px }
+  nav { gap: 20px; font-size: 14px }
+}
+@media (max-width: 980px) {
+  :root { --bar: 65px }
+  .menu { display: block }
+  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; font-size: 17px; padding: 12px 5% 26px; box-shadow: 0 16px 14px #121b3512 }
+  nav.open { display: grid; gap: 0 }
+  nav a { padding: 10px 0 }
+  .hero-grid { min-height: 430px }
+  .hero .actions { gap: 16px; font-size: 15px }
+  .hero .pill { padding: 10px 18px; font-size: 16px; min-height: 46px; gap: 9px }
+  .devices { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px }
+  .device { font-size: 18px; padding: 10% 4% }
+  .device img { width: 58%; margin-bottom: 7% }
+  .process,.split { gap: 34px }
+  .contact .actions { flex-wrap: wrap }
+}
+@media (max-width: 740px) {
+  .hero-grid { display: flex; flex-direction: column; padding: 52px 0 32px; gap: 40px; text-align: center }
+  .hero h1 { font-size: clamp(44px,12.1vw,68px); line-height: 1.01 }
+  .hero p { margin: 18px auto 24px; max-width: 22em; font-size: 17px }
+  .hero .actions { justify-content: center; gap: 21px }
+  .hero-image { width: 100%; max-width: 470px; margin: 0 }
+  .process,.split,#faq { grid-template-columns: 1fr; gap: 26px }
+  .photo { min-height: 0; aspect-ratio: 1.5 }
+  .band { padding: 40px 0 }
+  .process { padding-top: 0 }
+  .contact { flex-direction: column; align-items: start; gap: 28px; padding: 42px 0 }
+  .brand { white-space: normal; font-size: 15px; max-width: 160px; letter-spacing: -.04em }
+  .mark { width: 29px }
+  .shop-logo { max-width: 135px }
+  .compact { font-size: 13px; min-height: 36px; padding: 8px 15px }
+  .bar { gap: 7px }
+  .bar .actions { gap: 10px }
+  .legal { font-size: 12px; gap: 14px }
+  .line { flex-wrap: wrap }
+  #devices .link { font-size: 14px }
+  #devices .line { gap: 10px }
+  .services,.devices { margin-top: 24px }
+  .service { padding: 20px 0 }
+  .service p { font-size: 16px; margin-right: 0 }
+  summary { font-size: 18px }
+  .sheet { padding: 28px 22px }
+  .sheet h2 { font-size: 30px }
+}
+@media (max-width: 550px) {
+  .bar:has(.cart-link) .compact { display: none }
+  .services,.devices { grid-template-columns: 1fr 1fr; gap: 14px }
+  .device { border-radius: 18px; font-size: 16px; padding: 14% 4% 11% }
+  .device img { width: 72%; margin-bottom: 10% }
+  #devices h2 { font-size: 7vw }
+  #devices .link { font-size: 13px; gap: 4px }
+  .service h3 { font-size: 18px }
+  .service p { font-size: 15px }
+}
+@media (max-width: 370px) {
+  .hero .actions { gap: 12px; font-size: 14px }
+  .hero .pill { font-size: 15px; padding: 10px 14px }
+  .bar .actions { gap: 6px }
+  .brand { font-size: 13px }
+  .compact { padding: 8px 12px }
+  .sheet { padding: 30px 16px 20px }
+  .sheet h2 { font-size: 26px }
+  .services { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  dialog:modal[open] { animation: enter .2s ease-out }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px) } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { transition: none !important }
+}

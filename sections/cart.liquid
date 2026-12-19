@@ -1,0 +1,22 @@
+<section class="wrap band">
+  <h1>Your bag</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="line row">
+          <a href="{{ item.url }}">{{ item.title | escape }}</a>
+          <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.title | escape }}">
+          <span>{{ item.final_line_price | money }}</span>
+          <a href="{{ item.url_to_remove }}">Remove</a>
+        </div>
+      {% endfor %}
+      <h3>Subtotal {{ cart.total_price | money_with_currency }}</h3>
+      <div class="actions"><button name="update">Update bag</button><button class="pill" name="checkout">Check out</button></div>
+    </form>
+  {% else %}
+    <p>Your bag is empty.</p><a href="{{ routes.root_url }}" class="pill">Continue shopping</a>
+  {% endif %}
+</section>
+{% schema %}
+{"name":"Bag","settings":[]}
+{% endschema %}

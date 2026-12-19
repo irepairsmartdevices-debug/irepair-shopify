@@ -1,0 +1,124 @@
+{% assign devices = section.blocks | where: 'type', 'device' %}
+{% assign services = section.blocks | where: 'type', 'service' %}
+<section class="wrap band" id="devices">
+  <div class="line">
+    <h2>{{ section.settings.device_heading | escape }}</h2>
+    <a href="#quote" class="link" data-quote data-device="Other device">Other device
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14 14 3M4 3h10v10"/></svg>
+    </a>
+  </div>
+  <div class="devices">
+    {% for device in devices %}
+      <a class="device" href="#quote" data-quote data-device="{{ device.settings.title | escape }}" {{ device.shopify_attributes }}>
+        {% if device.settings.image %}
+          {{ device.settings.image | image_url: width: 512 | image_tag: loading: 'lazy' }}
+        {% else %}
+          {% assign photo = 'device-' | append: device.settings.sample | append: '.webp' %}
+          <img src="{{ photo | asset_url }}" alt="" width="512" height="512" loading="lazy">
+        {% endif %}
+        <span>{{ device.settings.title | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="wrap band" id="repairs">
+  <h2>{{ section.settings.service_heading | escape }}</h2>
+  <div class="services">
+    {% for service in services %}
+      <a class="service" href="#quote" data-quote data-service="{{ service.settings.title | escape }}" {{ service.shopify_attributes }}>
+        {% render 'service-icon', icon: service.settings.icon %}
+        <h3>{{ service.settings.title | escape }}</h3>
+        <p>{{ service.settings.description | escape }}</p>
+        <span class="link">Get a quote <span aria-hidden="true">›</span></span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<dialog id="quote" open aria-labelledby="quote-title">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close quote form" hidden>×</button>
+    <span class="shop-name">{{ settings.brand | escape }}</span>
+    <h2 id="quote-title">Get a repair quote.</h2>
+    {% form 'contact', id: 'RepairForm' %}
+      {% if form.posted_successfully? %}
+        <p class="success" role="status">Thank you. We’ve received your repair request and will follow up by email.</p>
+        <a class="link another" href="{{ routes.root_url }}#quote">Request another quote →</a>
+      {% else %}
+        {% if form.errors %}<div class="errors" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        <fieldset id="problem">
+          <legend>Tell us about your device.</legend>
+          <label for="device">Device type</label>
+          <select id="device" name="contact[Device]" required>
+            <option value="">Choose a device</option>
+            {% for device in devices %}
+              <option {% if form.Device == device.settings.title %}selected{% endif %}>{{ device.settings.title | escape }}</option>
+            {% endfor %}
+            <option {% if form.Device == 'Other device' %}selected{% endif %}>Other device</option>
+          </select>
+          <label for="model">Brand and model <span>(if known)</span></label>
+          <input id="model" name="contact[Model]" maxlength="100" placeholder="e.g. iPhone 15 Pro" value="{{ form.Model | escape }}">
+          <label for="issue">Repair needed</label>
+          <select id="issue" name="contact[Repair]" required>
+            <option value="">Choose a repair</option>
+            {% for service in services %}
+              <option {% if form.Repair == service.settings.title %}selected{% endif %}>{{ service.settings.title | escape }}</option>
+            {% endfor %}
+            <option {% if form.Repair == 'Other or unsure' %}selected{% endif %}>Other or unsure</option>
+          </select>
+          <label for="description">What happened? <span>(optional)</span></label>
+          <textarea id="description" name="contact[body]" rows="3" maxlength="1800" placeholder="Describe the issue. Leave out passwords and passcodes.">{{ form.body | escape }}</textarea>
+          <button type="button" class="pill next" hidden>Continue →</button>
+        </fieldset>
+        <fieldset id="reply">
+          <legend>Where should we send your estimate?</legend>
+          <div class="recap" hidden></div>
+          <label for="customer-name">Name</label>
+          <input id="customer-name" autocomplete="name" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" maxlength="100" required>
+          <label for="customer-email">Email</label>
+          <input id="customer-email" type="email" autocomplete="email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" required>
+          <label for="customer-phone">Phone <span>(optional)</span></label>
+          <input id="customer-phone" type="tel" autocomplete="tel" name="contact[phone]" value="{{ form.phone | escape }}" maxlength="32">
+          <div class="actions">
+            <button type="button" class="back" hidden>Back</button>
+            <button class="pill submit" type="submit">Request a quote</button>
+          </div>
+        </fieldset>
+      {% endif %}
+    {% endform %}
+  </div>
+</dialog>
+{% schema %}
+{
+  "name":"Devices and repairs",
+  "settings":[
+    {"type":"text","id":"device_heading","label":"Device heading","default":"Choose your device."},
+    {"type":"text","id":"service_heading","label":"Repair heading","default":"Common repairs."}
+  ],
+  "blocks":[
+    {
+      "type":"device","name":"Device",
+      "settings":[
+        {"type":"text","id":"title","label":"Device type","default":"Phone"},
+        {"type":"image_picker","id":"image","label":"Custom image"},
+        {"type":"select","id":"sample","label":"Built-in photo","default":"0","options":[
+          {"value":"0","label":"Phones"},{"value":"1","label":"Tablet"},
+          {"value":"2","label":"Laptop"},{"value":"3","label":"Smartwatch"},
+          {"value":"4","label":"Game console"},{"value":"5","label":"Desktop"}
+        ]}
+      ]
+    },
+    {
+      "type":"service","name":"Repair",
+      "settings":[
+        {"type":"text","id":"title","label":"Service","default":"Diagnostics"},
+        {"type":"textarea","id":"description","label":"Description"},
+        {"type":"select","id":"icon","label":"Icon","default":"diagnostic","options":[
+          {"value":"screen","label":"Display"},{"value":"battery","label":"Battery"},
+          {"value":"port","label":"Connector"},{"value":"water","label":"Liquid"},
+          {"value":"diagnostic","label":"Diagnostics"}
+        ]}
+      ]
+    }
+  ]
+}
+{% endschema %}

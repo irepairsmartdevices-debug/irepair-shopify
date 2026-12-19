@@ -1,0 +1,28 @@
+<section class="wrap band split" id="buy">
+  <div>
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 1400 | image_tag: class: 'product-image' }}
+    {% else %}
+      <img src="{{ 'phone-repair.webp' | asset_url }}" class="product-image" width="1536" height="1024" alt="">
+    {% endif %}
+  </div>
+  <div>
+    <h1>{{ product.title | escape }}</h1>
+    {{ product.description }}
+    {% form 'product', product %}
+      {{ form.errors | default_errors }}
+      <label for="variant">{% if product.has_only_default_variant %}Price{% else %}{{ product.options | join: " / " | escape }}{% endif %}</label>
+      <select id="variant" name="id">
+      {% for variant in product.variants %}
+        <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+          {{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}
+        </option>
+      {% endfor %}
+      </select>
+      <button class="pill" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{"name":"Product","settings":[]}
+{% endschema %}

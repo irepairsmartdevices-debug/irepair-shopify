@@ -1,0 +1,40 @@
+<section class="wrap band process" id="process">
+  <div class="photo">
+    {% if section.settings.image %}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy' }}
+    {% else %}
+      <img src="{{ 'workbench.webp' | asset_url }}" alt="A technician working inside an open smartphone" width="1536" height="1024" loading="lazy">
+    {% endif %}
+  </div>
+  <div>
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ol>
+      {% for block in section.blocks %}
+        <li {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+    {% if settings.booking_url != blank %}
+      <a class="pill" href="{{ settings.booking_url }}">Book an appointment ↗</a>
+    {% else %}
+      <a class="pill" href="#quote" data-quote>Get a quote</a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"How it works",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"How it works."},
+    {"type":"image_picker","id":"image","label":"Photo"}
+  ],
+  "blocks":[
+    {"name":"Step","type":"step","settings":[
+      {"type":"text","id":"title","label":"Step title"},
+      {"type":"textarea","id":"description","label":"Description"}
+    ]}
+  ]
+}
+{% endschema %}

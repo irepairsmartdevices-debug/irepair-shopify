@@ -1,0 +1,31 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{{ section.settings.heading | escape | newline_to_br }}<span>.</span></h1>
+      <p>{{ section.settings.subheading | escape }}</p>
+      <div class="actions">
+        <a href="#devices" class="pill">Start a repair
+          <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="link" href="#process">How it works
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    {% if section.settings.image %}
+      {{ section.settings.image | image_url: width: 1800 | image_tag: class: 'hero-image', fetchpriority: 'high' }}
+    {% else %}
+      <img class="hero-image exploded" src="{{ 'phone-repair.webp' | asset_url }}" alt="Layers of a smartphone with a cracked screen lifted away from the internal components" width="1536" height="1024" fetchpriority="high">
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"Repair hero",
+  "settings":[
+    {"type":"textarea","id":"heading","label":"Heading","default":"Smart device\nrepair","info":"A colored period is added at the end."},
+    {"type":"text","id":"subheading","label":"Introduction","default":"From cracked screens to worn-out batteries, we’ll get your tech back in working order."},
+    {"type":"image_picker","id":"image","label":"Device image","info":"Use a 3:2 image with a transparent background."}
+  ]
+}
+{% endschema %}

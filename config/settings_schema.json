@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Repair shop",
+    "settings": [
+      {"type":"text","id":"brand","label":"Business name","default":"IREPAIR ELECTRONICS"},
+      {"type":"image_picker","id":"logo","label":"Custom logo"},
+      {"type":"color","id":"accent","label":"Button and link color","default":"#0066db"},
+      {"type":"text","id":"email","label":"Public email address","default":"support@irepairelectronics.com","info":"This is the visible email link. Shopify sends contact forms to your store’s sender email."},
+      {"type":"text","id":"phone","label":"Phone number"},
+      {"type":"textarea","id":"address","label":"Shop address and opening hours"},
+      {"type":"url","id":"booking_url","label":"Optional appointment booking link"},
+      {"type":"checkbox","id":"show_catalog","label":"Show catalog and cart links","default":false}
+    ]
+  }
+]

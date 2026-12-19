@@ -1,0 +1,9 @@
+<section class="wrap band">
+<h1>{{ collection.title | escape }}</h1>
+{% paginate collection.products by 24 %}
+  {% for item in collection.products %}
+    <a href="{{ item.url }}" class="line row">{{ item.title | escape }} <span>{{ item.price | money }}</span></a>
+  {% endfor %}
+  {{ paginate | default_pagination }}
+{% endpaginate %}
+</section>

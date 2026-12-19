@@ -1,0 +1,4 @@
+.shopify/
+.env*
+.DS_Store
+*.zip

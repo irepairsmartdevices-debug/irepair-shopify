@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ page_title | escape }} · {{ settings.brand | escape }}</title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ content_for_header }}
+    <style>:root { --blue: {{ settings.accent }}; }</style>
+    {{ 'repair.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'repair.js' | asset_url }}" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="{{ routes.root_url }}" aria-label="{{ settings.brand | escape }} home">
+          {% if settings.logo %}
+            {{ settings.logo | image_url: width: 460 | image_tag: class: 'shop-logo', loading: 'eager' }}
+          {% else %}
+            <svg class="mark" viewBox="0 0 36 40" aria-hidden="true" fill="currentColor">
+              <g transform="rotate(12 18 20)">
+                <rect x="5" y="1.5" width="26" height="37" rx="7"/>
+                <path fill="white" d="M22 8a7 7 0 0 0-8.6 8.9l-5 6.3a2.7 2.7 0 0 0 4.2 3.4l5.3-6.5a7 7 0 0 0 7.9-8.9l-4.5 4-3.2-1-.5-3z"/>
+                <path stroke="white" stroke-width="2" stroke-linecap="round" d="M15 34h6"/>
+              </g>
+            </svg>
+            <span>{{ settings.brand | escape }}</span>
+          {% endif %}
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="{{ routes.root_url }}#devices">Devices</a>
+          <a href="{{ routes.root_url }}#repairs">Repairs</a>
+          <a href="{{ routes.root_url }}#process">How it works</a>
+          <a href="{{ routes.root_url }}#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          {% if settings.show_catalog %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %}
+        </nav>
+        <div class="actions">
+          {% if cart.item_count > 0 or settings.show_catalog %}
+            <a href="{{ routes.cart_url }}" class="cart-link">Bag ({{ cart.item_count }})</a>
+          {% endif %}
+          <a href="{{ routes.root_url }}#quote" class="pill compact" data-quote>Get a quote</a>
+          <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+            <svg width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">{{ content_for_layout }}</main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <div class="line contact">
+          <div>
+            <h2>Contact us.</h2>
+            {% if settings.email != blank %}
+              <a class="link" href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>
+            {% endif %}
+            {% if settings.phone != blank %}
+              <a class="link" href="tel:{{ settings.phone | remove: ' ' | escape }}">{{ settings.phone | escape }}</a>
+            {% endif %}
+            {% if settings.address != blank %}<p>{{ settings.address | escape | newline_to_br }}</p>{% endif %}
+          </div>
+          <div class="actions">
+            {% if settings.booking_url != blank %}<a class="link" href="{{ settings.booking_url }}">Book an appointment ↗</a>{% endif %}
+            <a href="{{ routes.root_url }}#quote" class="pill" data-quote>Get a quote</a>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© {{ 'now' | date: '%Y' }} {{ settings.brand | escape }}</span>
+          {% for policy in shop.policies %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor %}
+          <a href="#main">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

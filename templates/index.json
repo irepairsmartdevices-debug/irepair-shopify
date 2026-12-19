@@ -1,0 +1,196 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Smart device\nrepair",
+        "subheading": "From cracked screens to worn-out batteries, we’ll get your tech back in working order."
+      }
+    },
+    "repairs": {
+      "type": "repairs",
+      "settings": {
+        "device_heading": "Choose your device.",
+        "service_heading": "Common repairs."
+      },
+      "blocks": {
+        "device0": {
+          "type": "device",
+          "settings": {
+            "title": "Phones",
+            "sample": "0"
+          }
+        },
+        "device1": {
+          "type": "device",
+          "settings": {
+            "title": "Tablets",
+            "sample": "1"
+          }
+        },
+        "device2": {
+          "type": "device",
+          "settings": {
+            "title": "Laptops",
+            "sample": "2"
+          }
+        },
+        "device3": {
+          "type": "device",
+          "settings": {
+            "title": "Smartwatches",
+            "sample": "3"
+          }
+        },
+        "device4": {
+          "type": "device",
+          "settings": {
+            "title": "Game consoles",
+            "sample": "4"
+          }
+        },
+        "device5": {
+          "type": "device",
+          "settings": {
+            "title": "Desktops",
+            "sample": "5"
+          }
+        },
+        "service6": {
+          "type": "service",
+          "settings": {
+            "icon": "screen",
+            "title": "Screen repair",
+            "description": "Cracked glass, flickering displays or unresponsive touchscreens."
+          }
+        },
+        "service7": {
+          "type": "service",
+          "settings": {
+            "icon": "battery",
+            "title": "Battery replacement",
+            "description": "Short battery life, slow charging or unexpected shutdowns."
+          }
+        },
+        "service8": {
+          "type": "service",
+          "settings": {
+            "icon": "port",
+            "title": "Port repair",
+            "description": "Loose charging cables, bent pins or a missing HDMI signal."
+          }
+        },
+        "service9": {
+          "type": "service",
+          "settings": {
+            "icon": "water",
+            "title": "Liquid damage",
+            "description": "Spills or moisture inside your device. Keep it off until it’s checked."
+          }
+        }
+      },
+      "block_order": [
+        "device0",
+        "device1",
+        "device2",
+        "device3",
+        "device4",
+        "device5",
+        "service6",
+        "service7",
+        "service8",
+        "service9"
+      ]
+    },
+    "process": {
+      "type": "process",
+      "settings": {
+        "heading": "How it works."
+      },
+      "blocks": {
+        "step0": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what happened",
+            "description": "Select your device and describe the problem. Unsure what’s wrong? Just tell us what you notice."
+          }
+        },
+        "step1": {
+          "type": "step",
+          "settings": {
+            "title": "Review your estimate",
+            "description": "We’ll follow up with repair options, pricing and timing. You decide whether to go ahead."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "title": "Arrange the repair",
+            "description": "We’ll coordinate a time with you, fix the issue and test your device before returning it."
+          }
+        }
+      },
+      "block_order": [
+        "step0",
+        "step1",
+        "step2"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Common questions."
+      },
+      "blocks": {
+        "question0": {
+          "type": "question",
+          "settings": {
+            "title": "How much will my repair cost?",
+            "answer": "The price depends on the model, the damage and the parts needed. Request a quote with your device details. Some issues need an inspection before we can confirm the price."
+          }
+        },
+        "question1": {
+          "type": "question",
+          "settings": {
+            "title": "How long will the repair take?",
+            "answer": "Timing depends on the repair and whether we have the parts in stock. We’ll give you an estimate when we review your request."
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "title": "What if I don’t know the model?",
+            "answer": "Choose the device type and leave the model field blank. If you can turn it on, look for the model under About in your device settings."
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "title": "How should I prepare my device?",
+            "answer": "If it’s safe to turn on, back up your data first. Remove your case and any external storage. Never include a password or unlock code in your request."
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "title": "Can I ask about a device that isn’t listed?",
+            "answer": "Yes. Choose Other device and describe the make, model and issue. We’ll let you know whether we can help."
+          }
+        }
+      },
+      "block_order": [
+        "question0",
+        "question1",
+        "question2",
+        "question3",
+        "question4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "repairs",
+    "process",
+    "faq"
+  ]
+}
