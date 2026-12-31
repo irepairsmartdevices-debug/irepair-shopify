@@ -7,7 +7,13 @@
     {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
     <link rel="canonical" href="{{ canonical_url }}">
     {{ content_for_header }}
-    <style>:root { --blue: {{ settings.accent }}; }</style>
+    {% assign accent_contrast = settings.accent | color_contrast: '#171719' %}
+    <style>
+      :root {
+        --accent: {{ settings.accent }};
+        --on-accent: {% if accent_contrast < 4.5 %}white{% else %}#171719{% endif %};
+      }
+    </style>
     {{ 'repair.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'repair.js' | asset_url }}" defer></script>
   </head>
@@ -41,7 +47,11 @@
           {% if cart.item_count > 0 or settings.show_catalog %}
             <a href="{{ routes.cart_url }}" class="cart-link">Bag ({{ cart.item_count }})</a>
           {% endif %}
-          <a href="{{ routes.root_url }}#quote" class="pill compact" data-quote>Get a quote</a>
+          {% if settings.booking_url != blank %}
+            <a class="pill compact" href="{{ settings.booking_url | escape }}" target="_blank" rel="noopener" aria-label="Book a repair (opens in a new tab)">Book a repair</a>
+          {% else %}
+            <a href="{{ routes.root_url }}#quote" class="pill compact" data-quote>Get a quote</a>
+          {% endif %}
           <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
             <svg width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg>
           </button>
@@ -65,7 +75,7 @@
             {% if settings.address != blank %}<p>{{ settings.address | escape | newline_to_br }}</p>{% endif %}
           </div>
           <div class="actions">
-            {% if settings.booking_url != blank %}<a class="link" href="{{ settings.booking_url }}">Book an appointment ↗</a>{% endif %}
+            {% if settings.booking_url != blank %}<a class="link" href="{{ settings.booking_url | escape }}" target="_blank" rel="noopener" aria-label="Book an appointment (opens in a new tab)">Book an appointment ↗</a>{% endif %}
             <a href="{{ routes.root_url }}#quote" class="pill" data-quote>Get a quote</a>
           </div>
         </div>

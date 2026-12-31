@@ -1,14 +1,18 @@
 # IREPAIR ELECTRONICS
 
-A Shopify Online Store 2.0 theme for smart device repair. The home page works without creating products or installing a booking app. The quote form uses Shopify’s contact system.
+A Shopify Online Store 2.0 theme for smart device repair. The home page links directly to [Reboot](https://shopify-phone-repair-booking.vercel.app/) for repair appointments. The quote form uses Shopify’s contact system.
 
 ## Install
 
 1. In **Shopify Admin → Online Store → Themes**, choose **Import theme** or **Add theme**, then **Upload ZIP**. Upload `irepair-shopify.zip` intact. To install from GitHub instead, connect the theme repository and select its `main` branch.
-2. Open **Customize** or **Edit theme** on the new theme before publishing. Under **Theme settings → Repair shop**, verify the logo, business name, public email, phone, address and hours. The default public email is support@irepairelectronics.com. The optional appointment URL adds links to your own scheduling service. Leave that field empty to offer quotes only.
+2. Open **Customize** or **Edit theme** on the new theme before publishing. Under **Theme settings → Repair shop**, verify the logo, business name, public email, phone, address and hours. The default public email is support@irepairelectronics.com. Check that **Appointment booking link** is set to https://shopify-phone-repair-booking.vercel.app/ and the accent color is `#ff7100`. If you clear the link, edit the steps in How it works to describe your quote process.
 3. In the homepage editor, check the **Repair hero**, **Devices and repairs**, **How it works** and **Repair questions** sections. Device and service blocks supply both the clickable cards and the options on the quote form. Give each block a unique title. The included photos are AI-generated illustrations. Replace them with your own if desired.
 4. Verify the store’s sender email in **Settings → Notifications**. Shopify sends contact form submissions there. Changing the visible email link in the theme does not change the recipient.
 5. Open the Shopify theme preview. Submit a test request, confirm delivery and check that the device, model, repair, notes and contact fields arrive. Check the email and booking links on a phone. Publish only after reviewing content, privacy policies and form delivery.
+
+## Booking appointments
+
+**Book a repair**, **Start a repair** and **Book an appointment** open Reboot in a new tab. Customers choose their location and device, review a repair, choose a time and enter contact details on the booking site. This also opens the real scheduler in the standalone preview. The theme does not send quote data to Reboot or create Shopify orders for appointments.
 
 ## Quote requests
 

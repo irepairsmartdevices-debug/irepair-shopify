@@ -10,7 +10,7 @@
     "repairs": {
       "type": "repairs",
       "settings": {
-        "device_heading": "Choose your device.",
+        "device_heading": "Get a quote by device.",
         "service_heading": "Common repairs."
       },
       "blocks": {
@@ -112,21 +112,21 @@
           "type": "step",
           "settings": {
             "title": "Tell us what happened",
-            "description": "Select your device and describe the problem. Unsure what’s wrong? Just tell us what you notice."
+            "description": "Select a repair location and your device in the booking app. If you’re unsure what’s wrong, request a quote first."
           }
         },
         "step1": {
           "type": "step",
           "settings": {
             "title": "Review your estimate",
-            "description": "We’ll follow up with repair options, pricing and timing. You decide whether to go ahead."
+            "description": "Choose a repair service to review the price and estimated repair time."
           }
         },
         "step2": {
           "type": "step",
           "settings": {
-            "title": "Arrange the repair",
-            "description": "We’ll coordinate a time with you, fix the issue and test your device before returning it."
+            "title": "Book your visit",
+            "description": "Choose an available time, enter your contact details and confirm your appointment."
           }
         }
       },

@@ -17,7 +17,7 @@
       {% endfor %}
     </ol>
     {% if settings.booking_url != blank %}
-      <a class="pill" href="{{ settings.booking_url }}">Book an appointment ↗</a>
+      <a class="pill" href="{{ settings.booking_url | escape }}" target="_blank" rel="noopener" aria-label="Book an appointment (opens in a new tab)">Book an appointment ↗</a>
     {% else %}
       <a class="pill" href="#quote" data-quote>Get a quote</a>
     {% endif %}
