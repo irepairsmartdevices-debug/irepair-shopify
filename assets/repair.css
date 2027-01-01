@@ -37,6 +37,28 @@ h3 { font-size: clamp(19px,1.55vw,26px); letter-spacing: -.035em }
 nav { font-size: 15px; gap: clamp(22px,2.65vw,46px); font-weight: 500 }
 nav a:hover,.cart-link:hover { color: var(--accent-text) }
 .menu { display: none }
+.device-menu { position: relative }
+.device-menu summary { display: flex; cursor: pointer; list-style: none; gap: 6px; align-items: center; min-height: 44px }
+.device-menu summary svg { transition: transform .18s ease }
+.device-menu[open] summary svg { transform: rotate(180deg) }
+.device-menu[open] summary, .device-menu summary:hover { color: var(--accent-text) }
+.device-options {
+  position: absolute; top: 100%; left: -18px; padding: 8px;
+  width: 246px; max-height: calc(100dvh - var(--bar)); overflow-y: auto;
+  background: white; border-radius: 20px; border: 1px solid #0000000c;
+  box-shadow: 0 16px 42px #1016261c, 0 2px 8px #10162608;
+}
+.device-options a {
+  display: flex; align-items: center; gap: 15px; padding: 8px 12px;
+  border-radius: 12px; font-size: 16px; outline-offset: -3px;
+}
+.device-options img { object-fit: contain; mix-blend-mode: multiply }
+.device-options a:hover, .device-options a:focus-visible { background: var(--soft); color: var(--ink) }
+.device-options a:after {
+  content: ""; margin-left: auto; width: 6px; height: 6px; border: solid #85858a;
+  border-width: 1.5px 1.5px 0 0; transform: rotate(45deg)
+}
+.device-options a:hover:after, .device-options a:focus-visible:after { border-color: var(--accent) }
 .compact { min-height: 39px; font-size: 14px; padding: 8px 20px; color: white; background: var(--ink) }
 .compact:hover { background: #36363a }
 .cart-link { white-space: nowrap; font-size: 14px }
@@ -54,7 +76,7 @@ nav a:hover,.cart-link:hover { color: var(--accent-text) }
 
 /* Repair categories */
 .devices,.services { display: grid; gap: clamp(12px,1.22vw,20px); margin-top: 34px }
-.devices { grid-template-columns: repeat(6,minmax(0,1fr)) }
+.devices { grid-template-columns: repeat(7,minmax(0,1fr)) }
 .device { background: var(--soft); text-align: center; font-weight: 600; font-size: clamp(16px,1.28vw,22px); letter-spacing: -.034em; border-radius: 22px; padding: 14% 4% 13%; transition: background-color .25s }
 .device img { width: 74%; margin: 0 auto 12%; height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s }
 .device:hover { background: #eeeff3 }
@@ -76,11 +98,11 @@ nav a:hover,.cart-link:hover { color: var(--accent-text) }
 .process li:before { position: absolute; top: -5px; left: 0; content: counter(steps); border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 600 }
 .process p { margin-top: 7px }
 #faq { border-top: 1px solid var(--line); grid-template-columns: 38% 1fr }
-details { border-bottom: 1px solid var(--line) }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; font-size: 20px; letter-spacing: -.03em; font-weight: 550; padding: 20px 0 }
+#faq details { border-bottom: 1px solid var(--line) }
+#faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; font-size: 20px; letter-spacing: -.03em; font-weight: 550; padding: 20px 0 }
 summary::-webkit-details-marker { display: none }
-summary:after { content: '+'; font-size: 24px; font-weight: 400 }
-details[open] summary:after { content: '−' }
+#faq summary:after { content: '+'; font-size: 24px; font-weight: 400 }
+#faq details[open] summary:after { content: '−' }
 #faq p { margin: 0 24px 22px 0 }
 footer { background: var(--soft) }
 .contact { padding: 60px 0 }
@@ -130,17 +152,25 @@ textarea { resize: vertical }
   .bar .actions { gap: 14px }
   nav { gap: 20px; font-size: 14px }
 }
+@media (min-width: 981px) and (max-width: 1160px) {
+  .device { font-size: 14px }
+}
 @media (max-width: 980px) {
   :root { --bar: 65px }
   .menu { display: block }
   nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; font-size: 17px; padding: 12px 5% 26px; box-shadow: 0 16px 14px #121b3512 }
-  nav.open { display: grid; gap: 0 }
+  nav.open { display: grid; gap: 0; overflow-y: auto; max-height: calc(100dvh - var(--bar)); overscroll-behavior: contain }
+  .device-menu summary { justify-content: space-between }
+  .device-options { position: static; width: auto; max-height: none; box-shadow: none; padding: 4px; border-radius: 16px; background: var(--soft); border: 0 }
+  .device-options a { padding: 6px 12px; min-height: 44px }
+  .device-options img { width: 30px; height: 30px }
+  .device-options a:hover, .device-options a:focus-visible { background: white }
   nav a { padding: 10px 0 }
   .hero-grid { min-height: 430px }
   .hero .actions { gap: 16px; font-size: 15px }
   .hero .pill { padding: 10px 18px; font-size: 16px; min-height: 46px; gap: 9px }
-  .devices { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px }
-  .device { font-size: 18px; padding: 10% 4% }
+  .devices { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px }
+  .device { font-size: clamp(15px, 2vw, 18px); padding: 10% 4% }
   .device img { width: 58%; margin-bottom: 7% }
   .process,.split { gap: 34px }
   .contact .actions { flex-wrap: wrap }
@@ -167,9 +197,10 @@ textarea { resize: vertical }
   #devices .link { font-size: 14px }
   #devices .line { gap: 10px }
   .services,.devices { margin-top: 24px }
+  .devices { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .service { padding: 20px 0 }
   .service p { font-size: 16px; margin-right: 0 }
-  summary { font-size: 18px }
+  #faq summary { font-size: 18px }
   .sheet { padding: 28px 22px }
   .sheet h2 { font-size: 30px }
 }

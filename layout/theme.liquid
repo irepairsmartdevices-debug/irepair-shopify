@@ -36,7 +36,22 @@
           {% endif %}
         </a>
         <nav id="navigation" aria-label="Main">
-          <a href="{{ routes.root_url }}#devices">Devices</a>
+          <details class="device-menu">
+            <summary>Devices<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+            <div class="device-options">
+              {% comment %}Defaults for pages without the home page device cards.{% endcomment %}
+              {% assign device_names = 'Phones,Tablets,Laptops,Game consoles,Smartwatches,Desktops,Drones' | split: ',' %}
+              {% assign device_photos = '0,1,2,4,3,5,6' | split: ',' %}
+              {% for name in device_names %}
+                {% assign image_id = device_photos[forloop.index0] %}
+                {% assign filename = 'device-' | append: image_id | append: '.webp' %}
+                <a href="{{ routes.root_url }}?device={{ name | url_encode }}#quote" data-quote data-device="{{ name }}">
+                  <img src="{{ filename | asset_url }}" alt="" width="36" height="36" loading="lazy">
+                  {{ name }}
+                </a>
+              {% endfor %}
+            </div>
+          </details>
           <a href="{{ routes.root_url }}#repairs">Repairs</a>
           <a href="{{ routes.root_url }}#process">How it works</a>
           <a href="{{ routes.root_url }}#faq">FAQ</a>

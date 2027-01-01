@@ -35,13 +35,6 @@
             "sample": "2"
           }
         },
-        "device3": {
-          "type": "device",
-          "settings": {
-            "title": "Smartwatches",
-            "sample": "3"
-          }
-        },
         "device4": {
           "type": "device",
           "settings": {
@@ -49,11 +42,25 @@
             "sample": "4"
           }
         },
+        "device3": {
+          "type": "device",
+          "settings": {
+            "title": "Smartwatches",
+            "sample": "3"
+          }
+        },
         "device5": {
           "type": "device",
           "settings": {
             "title": "Desktops",
             "sample": "5"
+          }
+        },
+        "device6": {
+          "type": "device",
+          "settings": {
+            "title": "Drones",
+            "sample": "6"
           }
         },
         "service6": {
@@ -93,9 +100,10 @@
         "device0",
         "device1",
         "device2",
-        "device3",
         "device4",
+        "device3",
         "device5",
+        "device6",
         "service6",
         "service7",
         "service8",

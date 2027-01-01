@@ -1,19 +1,58 @@
 (() => {
   const menu = document.querySelector('.menu');
   const nav = document.querySelector('#navigation');
+  const devices = nav.querySelector('.device-menu');
+  const summary = devices.querySelector('summary');
+  const options = devices.querySelector('.device-options');
+
+  // Mirror the section's current order, titles and photography in the home menu.
+  function syncDevices() {
+    const cards = document.querySelectorAll('#devices .device');
+    if (!cards.length) return;
+    const links = Array.from(cards, card => {
+      const link = document.createElement('a');
+      const label = card.dataset.device;
+      link.dataset.quote = '';
+      link.dataset.device = label;
+      link.href = '?device=' + encodeURIComponent(label) + '#quote';
+      const image = card.querySelector('img').cloneNode();
+      image.alt = '';
+      image.width = image.height = 36;
+      link.append(image, label);
+      return link;
+    });
+    options.replaceChildren(...links);
+  }
+  syncDevices();
+  document.addEventListener('shopify:section:load', syncDevices);
+
   function toggleMenu(open) {
+    if (!open) devices.open = false;
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
   }
   menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+  matchMedia('(max-width: 980px)').addEventListener('change', () => toggleMenu(false));
+  document.addEventListener('focusin', event => {
+    if (!devices.contains(event.target)) devices.open = false;
+    if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key !== 'Escape') return;
+    if (devices.open) {
+      devices.open = false;
+      summary.focus();
+    } else if (nav.classList.contains('open')) {
       toggleMenu(false);
       menu.focus();
     }
   });
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) toggleMenu(false);
+    if (menu.contains(event.target) || summary.contains(event.target)) return;
+    const fromDevices = options.contains(event.target);
+    // Return focus to a visible control when the quote closes.
+    if (fromDevices) (nav.classList.contains('open') ? menu : summary).focus();
+    toggleMenu(false);
     const trigger = event.target.closest('[data-quote]');
     const dialog = document.querySelector('#quote');
     if (!trigger || !dialog?.showModal) return;
@@ -21,7 +60,9 @@
     const device = dialog.querySelector('#device');
     const issue = dialog.querySelector('#issue');
     if (!device) {
-      location.assign(dialog.querySelector('.another').href);
+      const url = new URL(dialog.querySelector('.another').href);
+      if (trigger.dataset.device) url.searchParams.set('device', trigger.dataset.device);
+      location.assign(url);
       return;
     }
     if (trigger.dataset.device && trigger.dataset.device !== device.value) {
@@ -53,6 +94,12 @@
     const problem = dialog.querySelector('#problem');
     const reply = dialog.querySelector('#reply');
     if (problem) {
+      const requested = new URLSearchParams(location.search).get('device');
+      const device = dialog.querySelector('#device');
+      if (requested && location.hash === '#quote') {
+        const match = Array.from(device.options).find(option => option.value === requested);
+        device.value = match ? match.value : 'Other device';
+      }
       const next = dialog.querySelector('.next');
       const back = dialog.querySelector('.back');
       const recap = dialog.querySelector('.recap');
