@@ -1,0 +1,36 @@
+{% doc %}
+  Render one batch of phone models. Each link opens Shopify’s product search.
+  @param {string[]} rows - Model names with optional iPhone reference fields.
+  @param {string} brand - Brand view name.
+  @param {string} series - Android phone family.
+{% enddoc %}
+{%- for row in rows -%}
+  {%- liquid
+    assign parts = row | strip | split: '|'
+    assign name = parts[0]
+    assign group = series
+    assign terms = name
+    if brand == 'iphone'
+      assign group = parts[1]
+      if name == 'iPhone (original)'
+        assign terms = 'iPhone 2007'
+      endif
+    elsif brand == 'motorola'
+      unless name contains 'Moto '
+        assign terms = 'Motorola ' | append: name
+      endunless
+    endif
+  -%}
+  <a class="model-card" data-shop="{{ name | escape }}" data-group="{{ group | escape }}"
+     {% if parts[2] %}data-numbers="{{ parts[2] | escape }}"{% endif %}
+     href="{{ routes.search_url }}?type=product&amp;q={{ terms | url_encode }}&amp;options%5Bprefix%5D=last">
+    {% if parts[3] and settings.iphone_photos %}
+      <img src="https://cdsassets.apple.com/live/7WUAS350/images/iphone/{{ parts[3] | escape }}" alt="" width="320" height="200" referrerpolicy="no-referrer" loading="lazy">
+    {% endif %}
+    <span class="model-info">
+      <span>{{ name | escape }}</span>
+      {% if brand == 'iphone' %}<small>{{ group }}</small>{% endif %}
+    </span>
+    <span class="model-arrow" aria-hidden="true"></span>
+  </a>
+{%- endfor -%}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "phone-models",
+      "settings": {
+        "brand": "oneplus"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

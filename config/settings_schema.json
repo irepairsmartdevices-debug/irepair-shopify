@@ -58,6 +58,13 @@
         "content": "Choose a collection for each sales link. If left empty, the theme checks for a matching collection handle and then searches products."
       },
       {
+        "type": "checkbox",
+        "id": "iphone_photos",
+        "label": "Show iPhone reference images",
+        "info": "Loads model identification photos from Apple. Confirm permission to use these images before publishing.",
+        "default": true
+      },
+      {
         "type": "collection",
         "id": "shop_phones",
         "label": "Phones"

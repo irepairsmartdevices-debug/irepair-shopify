@@ -1,0 +1,94 @@
+{%- liquid
+  assign brand = section.settings.brand
+  assign label = 'iPhone'
+  assign photo = 'phone-brand-0.webp'
+  assign category = 'Apple phones'
+  assign shop_link = 'Shop all iPhones'
+  case brand
+    when 'samsung'
+      assign label = 'Samsung'
+      assign photo = 'phone-brand-1.webp'
+    when 'motorola'
+      assign label = 'Motorola'
+      assign photo = 'phone-brand-2.webp'
+    when 'oneplus'
+      assign label = 'OnePlus'
+      assign photo = 'phone-brand-3.webp'
+  endcase
+  unless brand == 'iphone'
+    assign category = label | append: ' phones'
+    assign shop_link = 'Shop all ' | append: category
+  endunless
+-%}
+{{ 'models.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'models.js' | asset_url }}" defer></script>
+<section class="models models-{{ brand }}" data-models="{{ brand }}" aria-labelledby="model-heading">
+  <div class="model-hero">
+    <div class="wrap">
+      <div>
+        <div class="model-crumbs">
+          <a href="{{ routes.root_url }}#devices">Devices</a>
+          <span aria-hidden="true">›</span>
+          <a href="{% render 'shop-url', category: 'Phones' %}" data-shop="Phones">Phones</a>
+        </div>
+        <h1 id="model-heading">{{ label }} models<span>.</span></h1>
+        <p>Select a model to check prices and availability.</p>
+        <a href="{% render 'shop-url', category: category %}" class="link" data-shop="{{ category }}">{{ shop_link }}
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      </div>
+      <img src="{{ photo | asset_url }}" width="380" height="380" alt="" fetchpriority="high">
+    </div>
+  </div>
+  <div class="wrap model-browser">
+    <div class="model-tools">
+      <div class="model-tabs" role="navigation" aria-label="Phone brands">
+        {% render 'phone-brands', current: brand %}
+      </div>
+      <div class="model-filters" hidden>
+        <label class="model-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search {{ label }} models" placeholder="{% if brand == 'iphone' %}Model name or number{% else %}Search models{% endif %}" autocomplete="off">
+        </label>
+        <select aria-label="{% if brand == 'iphone' %}Release year{% else %}Phone series{% endif %}">
+          <option value="">{% if brand == 'iphone' %}All years{% else %}All series{% endif %}</option>
+        </select>
+      </div>
+    </div>
+    <div class="model-summary" hidden>
+      <span role="status" aria-live="polite"></span>
+      <button type="button" class="link" hidden>Clear filters</button>
+    </div>
+    <div class="model-results">
+      {% case brand %}
+        {% when 'iphone' %}{% render 'models-iphone' %}
+        {% when 'samsung' %}{% render 'models-samsung' %}
+        {% when 'motorola' %}{% render 'models-motorola' %}
+        {% when 'oneplus' %}{% render 'models-oneplus' %}
+      {% endcase %}
+    </div>
+    <div class="model-empty" hidden>
+      <h2>No matching models.</h2>
+      <p>Try a shorter name or clear the filters.</p>
+    </div>
+    <div class="model-help">Can’t find your phone? <a href="#contact" class="link">Contact us</a></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Phone models",
+  "settings": [
+    {
+      "type": "select",
+      "id": "brand",
+      "label": "Brand",
+      "default": "iphone",
+      "options": [
+        { "value": "iphone", "label": "Apple iPhone" },
+        { "value": "samsung", "label": "Samsung" },
+        { "value": "motorola", "label": "Motorola" },
+        { "value": "oneplus", "label": "OnePlus" }
+      ]
+    }
+  ]
+}
+{% endschema %}

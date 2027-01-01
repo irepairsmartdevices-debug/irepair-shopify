@@ -3,9 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ page_title | escape }} · {{ settings.brand | escape }}</title>
+    {% liquid
+      case template.suffix
+        when 'iphone'
+          assign model_brand = 'iPhone'
+        when 'samsung'
+          assign model_brand = 'Samsung'
+        when 'motorola'
+          assign model_brand = 'Motorola'
+        when 'oneplus'
+          assign model_brand = 'OnePlus'
+      endcase
+    %}
+    <title>{% if model_brand %}{{ model_brand }} models{% else %}{{ page_title | escape }}{% endif %} · {{ settings.brand | escape }}</title>
     {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
-    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="canonical" href="{{ canonical_url }}{% if model_brand %}?view={{ template.suffix | escape }}{% endif %}">
     {{ content_for_header }}
     {% assign accent_contrast = settings.accent | color_contrast: '#171719' %}
     <style>

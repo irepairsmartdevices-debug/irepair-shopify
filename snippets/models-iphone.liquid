@@ -1,0 +1,69 @@
+{%- comment -%}
+  Model names are separated by ~. Keep batches within Shopify’s 50-iteration limit.
+  Each row contains name | launch year | Apple model numbers | reference image.
+{%- endcomment -%}
+<div class="model-grid">
+  {%- capture batch -%}
+    iPhone Duo|2026|A3447 A3719 A3721 A3720|iphone-duo/iphone-duo-colors.png~
+    iPhone 18 Pro Max|2026|A3473 A3716 A3718 A3717|iphone-18-pro-max-colors.png~
+    iPhone 18 Pro|2026|A3472 A3713 A3715 A3714|iphone-18-pro-colors.png~
+    iPhone 17e|2026|A3575 A3635 A3634|iphone-17e/iphone-17e-colors.png~
+    iPhone 17 Pro Max|2025|A3257 A3525 A3527 A3526|iphone-17-pro-max-colors.png~
+    iPhone 17 Pro|2025|A3256 A3522 A3524 A3523|iphone-17-pro-colors.png~
+    iPhone 17|2025|A3258 A3519 A3521 A3520|iphone-17-colors.png~
+    iPhone Air|2025|A3260 A3516 A3518 A3517|iphone-air-colors.png~
+    iPhone 16e|2025|A3212 A3408 A3410 A3409|iphone-16e/iphone-16e-colors.png~
+    iPhone 16 Pro Max|2024|A3084 A3295 A3297 A3296|iphone-16-pro-max-colors.png~
+    iPhone 16 Pro|2024|A3083 A3292 A3294 A3293|iphone-16-pro-colors.png~
+    iPhone 16 Plus|2024|A3082 A3289 A3291 A3290|iphone-16-plus-colors.png~
+    iPhone 16|2024|A3081 A3286 A3288 A3287|iphone-16-colors.png~
+    iPhone 15 Pro Max|2023|A2849 A3105 A3108 A3106|fall-2023-iphone-colors-iphone-15-pro-max.png~
+    iPhone 15 Pro|2023|A2848 A3101 A3104 A3102|fall-2023-iphone-colors-iphone-15-pro.png~
+    iPhone 15 Plus|2023|A2847 A3093 A3096 A3094|fall-2023-iphone-colors-iphone-15-plus.png~
+    iPhone 15|2023|A2846 A3089 A3092 A3090|fall-2023-iphone-colors-iphone-15.png~
+    iPhone 14 Pro Max|2022|A2651 A2893 A2896 A2895 A2894|iphone-14-pro-max-colors.png~
+    iPhone 14 Pro|2022|A2650 A2889 A2892 A2891 A2890|iphone-14-pro-colors.png~
+    iPhone 14 Plus|2022|A2632 A2885 A2888 A2887 A2886|iphone-14-plus-colors-spring-2023.png~
+    iPhone 14|2022|A2649 A2881 A2884 A2883 A2882|iphone-14-colors-spring-2023.png~
+    iPhone SE (3rd generation)|2022|A2595 A2782 A2784 A2785 A2783|iphone-se-3rd-gen-colors.png~
+    iPhone 13 Pro Max|2021|A2484 A2641 A2644 A2645 A2643|2022-spring-iphone13-pro-max-colors.png~
+    iPhone 13 Pro|2021|A2483 A2636 A2639 A2640 A2638|2022-spring-iphone13-pro-colors.png~
+    iPhone 13|2021|A2482 A2631 A2634 A2635 A2633|2022-spring-iphone13-colors.png~
+    iPhone 13 mini|2021|A2481 A2626 A2629 A2630 A2628|2022-iphone13-mini-colors.png~
+    iPhone 12 Pro Max|2020|A2342 A2410 A2412 A2411|iphone-12-pro-max/iphone12-pro-max-colors.jpg~
+    iPhone 12 Pro|2020|A2341 A2406 A2408 A2407|iphone-12-pro/iphone12-pro-colors.jpg~
+    iPhone 12|2020|A2172 A2402 A2404 A2403|2021-iphone12-colors.png~
+    iPhone 12 mini|2020|A2176 A2398 A2400 A2399|2021-iphone12-mini-colors.png~
+    iPhone SE (2nd generation)|2020|A2275 A2298 A2296|iphone-se/iphone-se-2nd-gen-colors.jpg~
+    iPhone 11 Pro|2019|A2160 A2217 A2215|identify-iphone-11pro.jpg~
+    iPhone 11 Pro Max|2019|A2161 A2220 A2218|identify-iphone-11pro-max.jpg~
+    iPhone 11|2019|A2111 A2223 A2221|identify-iphone-11-colors.jpg~
+    iPhone XS|2018|A1920 A2097 A2098 A2099 A2100|iphone-xs-colors.jpg~
+    iPhone XS Max|2018|A1921 A2101 A2102 A2103 A2104|iphone-xs-max-colors.jpg~
+    iPhone XR|2018|A1984 A2105 A2106 A2107 A2108|iphone-xr/identify-iphone-xr-colors.jpg~
+    iPhone X|2017|A1865 A1901 A1902|iphone-x-colors.jpg~
+    iPhone 8|2017|A1863 A1905 A1906|iphone-8/iphone-8-colors.jpg~
+    iPhone 8 Plus|2017|A1864 A1897 A1898|iphone-8-plus/iphone-8plus-colors.jpg~
+    iPhone 7|2016|A1660 A1778 A1779|iphone-7/iphone7-colors.jpg~
+    iPhone 7 Plus|2016|A1661 A1784 A1785|iphone-7-plus/iphone7plus-colors.jpg~
+    iPhone SE (1st generation)|2016|A1723 A1662 A1724|iphone-se/iphone-se-colors.jpg~
+    iPhone 6s|2015|A1633 A1688 A1700|iphone-6s-colors.jpg~
+    iPhone 6s Plus|2015|A1634 A1687 A1699|iphone-6splus-colors.jpg~
+    iPhone 6|2014|A1549 A1586 A1589|iphone-iphone6-colors.jpg~
+    iPhone 6 Plus|2014|A1522 A1524 A1593|iphone-iphone6plus-colors.jpg~
+    iPhone 5s|2013|A1453 A1457 A1518 A1528 A1530 A1533|iphone-iphone5s-colors.jpg
+  {%- endcapture -%}
+  {%- assign rows = batch | split: '~' -%}
+  {% render 'model-cards', rows: rows, brand: 'iphone', series: '' %}
+  {%- capture batch -%}
+    iPhone 5c|2013|A1456 A1507 A1516 A1529 A1532|iphone-iphone5c-colors.jpg~
+    iPhone 5|2012|A1428 A1429 A1442|iphone-iphone5-colors.jpg~
+    iPhone 4s|2011|A1431 A1387|iphone-iphone4s-colors.jpg~
+    iPhone 4|2010|A1349 A1332|iphone-iphone4-colors.jpg~
+    iPhone 3GS|2009|A1325 A1303|iphone-iphone3gs-colors.jpg~
+    iPhone 3G|2008|A1324 A1241|iphone-iphone3g-colors.jpg~
+    iPhone (original)|2007|A1203|iphone-iphone-original-colors.jpg
+  {%- endcapture -%}
+  {%- assign rows = batch | split: '~' -%}
+  {% render 'model-cards', rows: rows, brand: 'iphone', series: '' %}
+</div>
