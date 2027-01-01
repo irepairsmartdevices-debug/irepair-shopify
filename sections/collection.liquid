@@ -1,9 +1,15 @@
-<section class="wrap band">
-<h1>{{ collection.title | escape }}</h1>
-{% paginate collection.products by 24 %}
-  {% for item in collection.products %}
-    <a href="{{ item.url }}" class="line row">{{ item.title | escape }} <span>{{ item.price | money }}</span></a>
-  {% endfor %}
-  {{ paginate | default_pagination }}
-{% endpaginate %}
+<section class="wrap band catalog">
+  <h1>{{ collection.title | escape }}</h1>
+  {% if collection.description != blank %}
+    <div class="catalog-description">{{ collection.description }}</div>
+  {% endif %}
+  {% paginate collection.products by 24 %}
+    {% render 'product-grid', products: collection.products, pagination: paginate %}
+  {% endpaginate %}
 </section>
+{% schema %}
+{
+  "name": "Device collection",
+  "settings": []
+}
+{% endschema %}

@@ -2,14 +2,120 @@
   {
     "name": "Repair shop",
     "settings": [
-      {"type":"text","id":"brand","label":"Business name","default":"IREPAIR ELECTRONICS"},
-      {"type":"image_picker","id":"logo","label":"Custom logo"},
-      {"type":"color","id":"accent","label":"Button and link color","default":"#ff7100"},
-      {"type":"text","id":"email","label":"Public email address","default":"support@irepairelectronics.com","info":"This is the visible email link. Shopify sends contact forms to your store’s sender email."},
-      {"type":"text","id":"phone","label":"Phone number"},
-      {"type":"textarea","id":"address","label":"Shop address and opening hours"},
-      {"type":"url","id":"booking_url","label":"Appointment booking link","info":"Opens your booking system in a new tab. Clear to use quotes only."},
-      {"type":"checkbox","id":"show_catalog","label":"Show catalog and cart links","default":false}
+      {
+        "type": "text",
+        "id": "brand",
+        "label": "Business name",
+        "default": "IREPAIR ELECTRONICS"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Custom logo"
+      },
+      {
+        "type": "color",
+        "id": "accent",
+        "label": "Button and link color",
+        "default": "#ff7100"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Public email address",
+        "default": "support@irepairelectronics.com",
+        "info": "This is the visible email link. Shopify sends contact forms to your store’s sender email."
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone number"
+      },
+      {
+        "type": "textarea",
+        "id": "address",
+        "label": "Shop address and opening hours"
+      },
+      {
+        "type": "url",
+        "id": "booking_url",
+        "label": "Appointment booking link",
+        "info": "Opens your booking system in a new tab. Clear to use quotes only."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_catalog",
+        "label": "Always show bag link",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Device collections",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Choose a collection for each sales link. If left empty, the theme checks for a matching collection handle and then searches products."
+      },
+      {
+        "type": "collection",
+        "id": "shop_phones",
+        "label": "Phones"
+      },
+      {
+        "type": "collection",
+        "id": "shop_tablets",
+        "label": "Tablets"
+      },
+      {
+        "type": "collection",
+        "id": "shop_laptops",
+        "label": "Laptops"
+      },
+      {
+        "type": "collection",
+        "id": "shop_game_consoles",
+        "label": "Game consoles"
+      },
+      {
+        "type": "collection",
+        "id": "shop_smartwatches",
+        "label": "Smartwatches"
+      },
+      {
+        "type": "collection",
+        "id": "shop_desktops",
+        "label": "Desktops"
+      },
+      {
+        "type": "collection",
+        "id": "shop_drones",
+        "label": "Drones"
+      },
+      {
+        "type": "header",
+        "content": "Phone brands"
+      },
+      {
+        "type": "collection",
+        "id": "shop_apple_phones",
+        "label": "Apple phones"
+      },
+      {
+        "type": "collection",
+        "id": "shop_samsung_phones",
+        "label": "Samsung phones"
+      },
+      {
+        "type": "collection",
+        "id": "shop_motorola_phones",
+        "label": "Motorola phones"
+      },
+      {
+        "type": "collection",
+        "id": "shop_oneplus_phones",
+        "label": "OnePlus phones"
+      }
     ]
   }
 ]

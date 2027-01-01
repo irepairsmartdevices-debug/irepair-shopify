@@ -40,8 +40,8 @@ nav a:hover,.cart-link:hover { color: var(--accent-text) }
 .device-menu { position: relative }
 .device-menu summary { display: flex; cursor: pointer; list-style: none; gap: 6px; align-items: center; min-height: 44px }
 .device-menu summary svg { transition: transform .18s ease }
-.device-menu[open] summary svg { transform: rotate(180deg) }
-.device-menu[open] summary, .device-menu summary:hover { color: var(--accent-text) }
+.device-menu[open] > summary svg { transform: rotate(180deg) }
+.device-menu[open] > summary, .device-menu summary:hover { color: var(--accent-text) }
 .device-options {
   position: absolute; top: 100%; left: -18px; padding: 8px;
   width: 246px; max-height: calc(100dvh - var(--bar)); overflow-y: auto;
@@ -205,7 +205,6 @@ textarea { resize: vertical }
   .sheet h2 { font-size: 30px }
 }
 @media (max-width: 550px) {
-  .bar:has(.cart-link) .compact { display: none }
   .services,.devices { grid-template-columns: 1fr 1fr; gap: 14px }
   .device { border-radius: 18px; font-size: 16px; padding: 14% 4% 11% }
   .device img { width: 72%; margin-bottom: 10% }

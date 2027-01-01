@@ -15,6 +15,8 @@
       }
     </style>
     {{ 'repair.css' | asset_url | stylesheet_tag }}
+    {{ 'catalog.css' | asset_url | stylesheet_tag }}
+    {{ 'shop.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'repair.js' | asset_url }}" defer></script>
   </head>
   <body>
@@ -45,10 +47,24 @@
               {% for name in device_names %}
                 {% assign image_id = device_photos[forloop.index0] %}
                 {% assign filename = 'device-' | append: image_id | append: '.webp' %}
-                <a href="{{ routes.root_url }}?device={{ name | url_encode }}#quote" data-quote data-device="{{ name }}">
-                  <img src="{{ filename | asset_url }}" alt="" width="36" height="36" loading="lazy">
-                  {{ name }}
-                </a>
+                {% if name == 'Phones' %}
+                  <details class="phone-menu">
+                    <summary>
+                      <img src="{{ filename | asset_url }}" alt="" width="36" height="36" loading="lazy">
+                      <span>Phones</span>
+                    </summary>
+                    <div class="brand-options">
+                      <strong>Shop by brand</strong>
+                      {% render 'phone-brands' %}
+                      <a class="all-phones" data-shop="Phones" href="{% render 'shop-url', category: 'Phones' %}">All phones</a>
+                    </div>
+                  </details>
+                {% else %}
+                  <a href="{% render 'shop-url', category: name %}" data-shop="{{ name }}">
+                    <img src="{{ filename | asset_url }}" alt="" width="36" height="36" loading="lazy">
+                    {{ name }}
+                  </a>
+                {% endif %}
               {% endfor %}
             </div>
           </details>
@@ -56,11 +72,13 @@
           <a href="{{ routes.root_url }}#process">How it works</a>
           <a href="{{ routes.root_url }}#faq">FAQ</a>
           <a href="#contact">Contact</a>
-          {% if settings.show_catalog %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %}
         </nav>
         <div class="actions">
           {% if cart.item_count > 0 or settings.show_catalog %}
-            <a href="{{ routes.cart_url }}" class="cart-link">Bag ({{ cart.item_count }})</a>
+            <a href="{{ routes.cart_url }}" class="cart-link" aria-label="Shopping bag, {{ cart.item_count | default: 0 }} items">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              {% if cart.item_count > 0 %}<span>{{ cart.item_count }}</span>{% endif %}
+            </a>
           {% endif %}
           {% if settings.booking_url != blank %}
             <a class="pill compact" href="{{ settings.booking_url | escape }}" target="_blank" rel="noopener" aria-label="Book a repair (opens in a new tab)">Book a repair</a>

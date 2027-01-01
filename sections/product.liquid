@@ -3,7 +3,7 @@
     {% if product.featured_image %}
       {{ product.featured_image | image_url: width: 1400 | image_tag: class: 'product-image' }}
     {% else %}
-      <img src="{{ 'phone-repair.webp' | asset_url }}" class="product-image" width="1536" height="1024" alt="">
+      {{ 'product-1' | placeholder_svg_tag: 'product-image' }}
     {% endif %}
   </div>
   <div>

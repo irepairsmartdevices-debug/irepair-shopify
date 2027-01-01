@@ -1,0 +1,65 @@
+{% doc %}
+  Displays a catalog search field and one page of Shopify products.
+
+  @param {product[]} [products] - Products on the current page.
+  @param {string} [terms] - Current search query.
+  @param {paginate} [pagination] - The surrounding paginate object's navigation.
+{% enddoc %}
+<form class="catalog-search" action="{{ routes.search_url }}" method="get" role="search">
+  <input type="hidden" name="type" value="product">
+  <input type="hidden" name="options[prefix]" value="last">
+  <input type="search" name="q" value="{{ terms | escape }}" placeholder="Brand or model" aria-label="Search all devices by brand or model" required>
+  <button type="submit" class="pill">Search</button>
+</form>
+
+{% if products.size > 0 %}
+  <ul class="catalog-grid" role="list">
+    {% for device in products %}
+      <li>
+        <a href="{{ device.url | escape }}" class="catalog-card">
+          <div class="catalog-photo">
+            {% if device.featured_image %}
+              {{ device.featured_image | image_url: width: 900 | image_tag:
+                widths: '200, 320, 480, 640, 900',
+                sizes: '(max-width: 760px) 45vw, (max-width: 1080px) 30vw, (max-width: 1560px) 22vw, 320px',
+                loading: 'lazy',
+                alt: ''
+              }}
+            {% else %}
+              <span>Photo unavailable</span>
+            {% endif %}
+            {% unless device.available %}<span class="catalog-sold">Sold out</span>{% endunless %}
+          </div>
+          <h2>{{ device.title | escape }}</h2>
+          <p>{% if device.price_varies %}From {% endif %}{{ device.price_min | money }}</p>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="catalog-empty">
+    {% if pagination == blank %}
+      <p>Enter a brand or model to find devices for sale.</p>
+    {% elsif terms != blank %}
+      <p>No matching devices. Try a shorter model name or a different brand.</p>
+    {% else %}
+      <p>There are no devices in this collection yet.</p>
+    {% endif %}
+    <div class="actions">
+      <a class="link" href="{{ routes.root_url }}#devices">Browse devices</a>
+      <a class="link" href="#contact">Contact us</a>
+    </div>
+  </div>
+{% endif %}
+
+{% if pagination.pages > 1 %}
+  <div class="catalog-pages" role="navigation" aria-label="Product pages">
+    {% if pagination.previous %}
+      <a class="link" href="{{ pagination.previous.url | escape }}" rel="prev">Previous</a>
+    {% endif %}
+    <span aria-current="page">Page {{ pagination.current_page }} of {{ pagination.pages }}</span>
+    {% if pagination.next %}
+      <a class="link" href="{{ pagination.next.url | escape }}" rel="next">Next</a>
+    {% endif %}
+  </div>
+{% endif %}

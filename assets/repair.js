@@ -4,21 +4,25 @@
   const devices = nav.querySelector('.device-menu');
   const summary = devices.querySelector('summary');
   const options = devices.querySelector('.device-options');
+  const phones = options.querySelector('.phone-menu');
+  const phoneToggle = phones.querySelector('summary');
 
-  // Mirror the section's current order, titles and photography in the home menu.
+  // Use the same links and photos as the merchant's home page cards.
   function syncDevices() {
     const cards = document.querySelectorAll('#devices .device');
     if (!cards.length) return;
     const links = Array.from(cards, card => {
-      const link = document.createElement('a');
-      const label = card.dataset.device;
-      link.dataset.quote = '';
-      link.dataset.device = label;
-      link.href = '?device=' + encodeURIComponent(label) + '#quote';
       const image = card.querySelector('img').cloneNode();
       image.alt = '';
       image.width = image.height = 36;
-      link.append(image, label);
+      if (card.hasAttribute('data-choose-brand')) {
+        phoneToggle.querySelector('img').replaceWith(image);
+        return phones;
+      }
+      const link = document.createElement('a');
+      link.dataset.shop = card.dataset.shop;
+      link.href = card.getAttribute('href');
+      link.append(image, card.dataset.shop);
       return link;
     });
     options.replaceChildren(...links);
@@ -26,20 +30,32 @@
   syncDevices();
   document.addEventListener('shopify:section:load', syncDevices);
 
+  function closeDevices() {
+    phones.open = false;
+    devices.open = false;
+  }
   function toggleMenu(open) {
-    if (!open) devices.open = false;
+    if (!open) closeDevices();
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
   }
   menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+  devices.addEventListener('toggle', () => {
+    if (!devices.open) phones.open = false;
+    options.scrollTop = 0;
+  });
   matchMedia('(max-width: 980px)').addEventListener('change', () => toggleMenu(false));
   document.addEventListener('focusin', event => {
-    if (!devices.contains(event.target)) devices.open = false;
+    if (!phones.contains(event.target)) phones.open = false;
+    if (!devices.contains(event.target)) closeDevices();
     if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (devices.open) {
+    if (phones.open) {
+      phones.open = false;
+      phoneToggle.focus();
+    } else if (devices.open) {
       devices.open = false;
       summary.focus();
     } else if (nav.classList.contains('open')) {
@@ -48,11 +64,19 @@
     }
   });
   document.addEventListener('click', event => {
-    if (menu.contains(event.target) || summary.contains(event.target)) return;
-    const fromDevices = options.contains(event.target);
-    // Return focus to a visible control when the quote closes.
-    if (fromDevices) (nav.classList.contains('open') ? menu : summary).focus();
+    if (menu.contains(event.target) || event.target.closest('.device-menu summary')) return;
+    if (options.contains(event.target) && !event.target.closest('a')) return;
     toggleMenu(false);
+    const chooser = document.querySelector('#phone-shop');
+    if (chooser?.showModal && event.target.closest('[data-choose-brand]')) {
+      event.preventDefault();
+      chooser.showModal();
+      return;
+    }
+    if (chooser && (event.target === chooser || event.target.closest('#phone-shop .close'))) {
+      chooser.close();
+      return;
+    }
     const trigger = event.target.closest('[data-quote]');
     const dialog = document.querySelector('#quote');
     if (!trigger || !dialog?.showModal) return;
@@ -60,23 +84,13 @@
     const device = dialog.querySelector('#device');
     const issue = dialog.querySelector('#issue');
     if (!device) {
-      const url = new URL(dialog.querySelector('.another').href);
-      if (trigger.dataset.device) url.searchParams.set('device', trigger.dataset.device);
-      location.assign(url);
+      location.assign(dialog.querySelector('.another').href);
       return;
     }
-    if (trigger.dataset.device && trigger.dataset.device !== device.value) {
-      if (device.value) {
-        dialog.querySelector('#model').value = '';
-        dialog.querySelector('#description').value = '';
-        issue.value = '';
-      }
-      device.value = trigger.dataset.device;
-    }
-    if (issue && trigger.dataset.service) issue.value = trigger.dataset.service;
+    if (trigger.dataset.service) issue.value = trigger.dataset.service;
     dialog.showModal();
     dialog.scrollTop = 0;
-    if (device) (device.value ? dialog.querySelector('#model') : device).focus();
+    (device.value ? dialog.querySelector('#model') : device).focus();
   });
 
   // Without JavaScript the same contact form is visible inline.
@@ -94,12 +108,6 @@
     const problem = dialog.querySelector('#problem');
     const reply = dialog.querySelector('#reply');
     if (problem) {
-      const requested = new URLSearchParams(location.search).get('device');
-      const device = dialog.querySelector('#device');
-      if (requested && location.hash === '#quote') {
-        const match = Array.from(device.options).find(option => option.value === requested);
-        device.value = match ? match.value : 'Other device';
-      }
       const next = dialog.querySelector('.next');
       const back = dialog.querySelector('.back');
       const recap = dialog.querySelector('.recap');

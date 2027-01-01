@@ -1,0 +1,9 @@
+{% assign brands = 'Apple,Samsung,Motorola,OnePlus' | split: ',' %}
+{% for brand in brands %}
+  {% assign category = brand | append: ' phones' %}
+  {% assign photo = 'phone-brand-' | append: forloop.index0 | append: '.webp' %}
+  <a href="{% render 'shop-url', category: category %}" data-shop="{{ category }}" class="brand-choice">
+    <img src="{{ photo | asset_url }}" alt="" width="100" height="100" loading="lazy">
+    <span>{{ brand }}</span>
+  </a>
+{% endfor %}

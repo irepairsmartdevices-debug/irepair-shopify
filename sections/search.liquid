@@ -1,0 +1,18 @@
+<section class="wrap band catalog">
+  {% if search.performed %}
+    <h1>Results for “{{ search.terms | escape }}”</h1>
+    {% paginate search.results by 24 %}
+      {% assign products = search.results | where: 'object_type', 'product' %}
+      {% render 'product-grid', products: products, terms: search.terms, pagination: paginate %}
+    {% endpaginate %}
+  {% else %}
+    <h1>Search devices.</h1>
+    {% render 'product-grid' %}
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Device search",
+  "settings": []
+}
+{% endschema %}

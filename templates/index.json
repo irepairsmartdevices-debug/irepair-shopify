@@ -10,7 +10,7 @@
     "repairs": {
       "type": "repairs",
       "settings": {
-        "device_heading": "Get a quote by device.",
+        "device_heading": "Shop devices.",
         "service_heading": "Common repairs."
       },
       "blocks": {

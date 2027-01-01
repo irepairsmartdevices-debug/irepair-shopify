@@ -3,13 +3,13 @@
 <section class="wrap band" id="devices">
   <div class="line">
     <h2>{{ section.settings.device_heading | escape }}</h2>
-    <a href="#quote" class="link" data-quote data-device="Other device">Other device
+    <a href="{{ routes.all_products_collection_url }}" class="link" data-shop="All devices">Shop all
       <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14 14 3M4 3h10v10"/></svg>
     </a>
   </div>
   <div class="devices">
     {% for device in devices %}
-      <a class="device" href="#quote" data-quote data-device="{{ device.settings.title | escape }}" {{ device.shopify_attributes }}>
+      <a class="device" href="{% render 'shop-url', category: device.settings.title %}" data-shop="{{ device.settings.title | escape }}"{% if device.settings.title == 'Phones' %} data-choose-brand aria-haspopup="dialog"{% endif %} {{ device.shopify_attributes }}>
         {% if device.settings.image %}
           {{ device.settings.image | image_url: width: 512 | image_tag: loading: 'lazy' }}
         {% else %}
@@ -21,6 +21,14 @@
     {% endfor %}
   </div>
 </section>
+<dialog id="phone-shop" aria-labelledby="phone-heading">
+  <div class="sheet">
+    <button type="button" class="close" aria-label="Close phone brands">×</button>
+    <h2 id="phone-heading">Shop phones.</h2>
+    <div class="phone-grid">{% render 'phone-brands' %}</div>
+    <a class="link" data-shop="Phones" href="{% render 'shop-url', category: 'Phones' %}">Shop all phones →</a>
+  </div>
+</dialog>
 <section class="wrap band" id="repairs">
   <h2>{{ section.settings.service_heading | escape }}</h2>
   <div class="services">
@@ -91,7 +99,7 @@
 {
   "name":"Devices and repairs",
   "settings":[
-    {"type":"text","id":"device_heading","label":"Device heading","default":"Get a quote by device."},
+    {"type":"text","id":"device_heading","label":"Device heading","default":"Shop devices."},
     {"type":"text","id":"service_heading","label":"Repair heading","default":"Common repairs."}
   ],
   "blocks":[

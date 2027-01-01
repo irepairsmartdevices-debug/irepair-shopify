@@ -1,0 +1,21 @@
+{%- comment -%}
+  An assigned Shopify collection takes precedence over a conventional handle.
+  Fall back to a product-only search when the collection has not been set up.
+{%- endcomment -%}
+{%- assign slug = category | handleize -%}
+{%- assign field = 'shop_' | append: slug | replace: '-', '_' -%}
+{%- assign shelf = settings[field] | default: collections[slug] -%}
+{%- if shelf.url != blank -%}
+  {{- shelf.url | escape -}}
+{%- else -%}
+  {%- case slug -%}
+    {%- when 'apple-phones' -%}{%- assign terms = 'iPhone' -%}
+    {%- when 'samsung-phones' -%}{%- assign terms = 'Samsung Galaxy' -%}
+    {%- when 'motorola-phones' -%}{%- assign terms = 'Motorola' -%}
+    {%- when 'oneplus-phones' -%}{%- assign terms = 'OnePlus' -%}
+    {%- when 'smartwatches' -%}{%- assign terms = 'smartwatch' -%}
+    {%- when 'game-consoles' -%}{%- assign terms = 'game console' -%}
+    {%- else -%}{%- assign terms = category -%}
+  {%- endcase -%}
+  {{- routes.search_url -}}?type=product&amp;q={{ terms | url_encode }}&amp;options%5Bprefix%5D=last
+{%- endif -%}
