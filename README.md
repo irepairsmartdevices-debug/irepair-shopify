@@ -24,7 +24,7 @@ For offline review, extract `irepair-preview.zip` and open `index.html`. Keep th
 
 Go to **Theme settings → Device collections** and select the Shopify collections for each category and phone brand. Publish products to the Online Store channel with their prices, variants, inventory and images. Use a collection containing only the phones for each brand to exclude accessories and repairs.
 
-**Devices → Phones** opens a chooser with Apple iPhone, Samsung, Motorola, OnePlus and All phones. The same choices appear on the homepage Phones card. Each brand leads to its own model directory. **All phones** and each directory’s **Shop all** link open the corresponding Shopify collection or product search. The other six categories open directly. The bag icon is visible by default. Customers select a product and variant, add it to the bag and check out through Shopify.
+**Devices → Phones** opens a chooser with Apple, Samsung, Motorola, OnePlus and All phones. The same choices appear on the homepage Phones card. Each brand leads to its own model directory. **All phones** and each directory’s **Shop all** link open the corresponding Shopify collection or product search. The other six categories open directly. The bag icon is visible by default. Customers select a product and variant, add it to the bag and check out through Shopify.
 
 If you leave a collection picker empty, the theme looks for a matching collection handle. The defaults are `phones`, `tablets`, `laptops`, `game-consoles`, `smartwatches`, `desktops`, `drones`, `apple-phones`, `samsung-phones`, `motorola-phones` and `oneplus-phones`. Without a match, the link uses Shopify product search. Search can include related items. Check those results, stock, cart and checkout before publishing.
 
@@ -36,7 +36,7 @@ The directory is a reference list. Selecting a model searches Shopify for matchi
 
 | Brand | Models | Filter | Data file |
 | --- | ---: | --- | --- |
-| Apple iPhone | 55 | Release year | `snippets/models-iphone.liquid` |
+| Apple | 55 | Release year | `snippets/models-iphone.liquid` |
 | Samsung | 484 | Galaxy series | `snippets/models-samsung.liquid` |
 | Motorola | 407 | Phone series | `snippets/models-motorola.liquid` |
 | OnePlus | 94 | Phone series | `snippets/models-oneplus.liquid` |

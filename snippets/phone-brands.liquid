@@ -1,8 +1,8 @@
 {% doc %}
   Shared links for the Devices menu, home page chooser and model pages.
-  @param {string} [current] - Highlight the active phone brand and use compact labels.
+  @param {string} [current] - Highlight the active phone brand and hide brand images.
 {% enddoc %}
-{% assign brands = 'Apple iPhone,Samsung,Motorola,OnePlus' | split: ',' %}
+{% assign brands = 'Apple,Samsung,Motorola,OnePlus' | split: ',' %}
 {% assign views = 'iphone,samsung,motorola,oneplus' | split: ',' %}
 {% for label in brands %}
   {% assign view = views[forloop.index0] %}
@@ -11,6 +11,6 @@
       {% assign photo = 'phone-brand-' | append: forloop.index0 | append: '.webp' %}
       <img src="{{ photo | asset_url }}" alt="" width="100" height="100" loading="lazy">
     {% endunless %}
-    <span>{% if current and view == 'iphone' %}iPhone{% else %}{{ label }}{% endif %}</span>
+    <span>{{ label }}</span>
   </a>
 {% endfor %}
