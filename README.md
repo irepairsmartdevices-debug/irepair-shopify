@@ -32,6 +32,8 @@ If you leave a collection picker empty, the theme looks for a matching collectio
 
 The four `templates/collection.*.json` files use Shopify’s alternate collection views. The menu adds `?view=iphone`, `?view=samsung`, `?view=motorola` or `?view=oneplus` to the store’s all-products collection URL. No separate Shopify Pages or collection assignments are needed for the directories. Keep each template’s brand setting aligned with its filename.
 
+On **Devices → Phones → Samsung**, select a Galaxy series to narrow the list. Desktop customers can switch series from the sidebar. On mobile, tap **Change series** to reopen the choices. Search applies to the selected series. **All series** or **Clear filters** restores all Samsung models. Each series button and its total come from the model group in `snippets/models-samsung.liquid`.
+
 The directory is a reference list. Selecting a model searches Shopify for matching products. Use the model name in product titles and check the search results for related devices and accessories. Listing a model in the directory creates no inventory, price or product. The theme only shows prices on Shopify’s product listings and details.
 
 | Brand | Models | Filter | Data file |

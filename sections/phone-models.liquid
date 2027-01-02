@@ -32,7 +32,11 @@
           <a href="{% render 'shop-url', category: 'Phones' %}" data-shop="Phones">Phones</a>
         </div>
         <h1 id="model-heading">{{ label }} models<span>.</span></h1>
-        <p>Select a model to check prices and availability.</p>
+        {% if brand == 'samsung' %}
+          <p>Browse by series or search for your Galaxy phone.</p>
+        {% else %}
+          <p>Select a model to check prices and availability.</p>
+        {% endif %}
         <a href="{% render 'shop-url', category: category %}" class="link" data-shop="{{ category }}">{{ shop_link }}
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
       </div>
@@ -49,26 +53,41 @@
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input type="search" aria-label="Search {{ label }} models" placeholder="{% if brand == 'iphone' %}Model name or number{% else %}Search models{% endif %}" autocomplete="off">
         </label>
-        <select aria-label="{% if brand == 'iphone' %}Release year{% else %}Phone series{% endif %}">
-          <option value="">{% if brand == 'iphone' %}All years{% else %}All series{% endif %}</option>
-        </select>
+        {% unless brand == 'samsung' %}
+          <select aria-label="{% if brand == 'iphone' %}Release year{% else %}Phone series{% endif %}">
+            <option value="">{% if brand == 'iphone' %}All years{% else %}All series{% endif %}</option>
+          </select>
+        {% endunless %}
       </div>
     </div>
-    <div class="model-summary" hidden>
-      <span role="status" aria-live="polite"></span>
-      <button type="button" class="link" hidden>Clear filters</button>
-    </div>
-    <div class="model-results">
-      {% case brand %}
-        {% when 'iphone' %}{% render 'models-iphone' %}
-        {% when 'samsung' %}{% render 'models-samsung' %}
-        {% when 'motorola' %}{% render 'models-motorola' %}
-        {% when 'oneplus' %}{% render 'models-oneplus' %}
-      {% endcase %}
-    </div>
-    <div class="model-empty" hidden>
-      <h2>No matching models.</h2>
-      <p>Try a shorter name or clear the filters.</p>
+    <div class="model-layout">
+      {% if brand == 'samsung' %}
+        <aside class="series-picker" aria-label="Samsung phone series" hidden>
+          <h2>Choose a series</h2>
+          <button class="series-change" type="button" aria-controls="samsung-series" aria-expanded="false">
+            <strong></strong><span>Change series</span>
+          </button>
+          <div id="samsung-series" class="series-list"></div>
+        </aside>
+      {% endif %}
+      <div class="model-matches">
+        <div class="model-summary" hidden>
+          <span role="status" aria-live="polite"></span>
+          <button type="button" class="link" hidden>Clear filters</button>
+        </div>
+        <div class="model-results">
+          {% case brand %}
+            {% when 'iphone' %}{% render 'models-iphone' %}
+            {% when 'samsung' %}{% render 'models-samsung' %}
+            {% when 'motorola' %}{% render 'models-motorola' %}
+            {% when 'oneplus' %}{% render 'models-oneplus' %}
+          {% endcase %}
+        </div>
+        <div class="model-empty" hidden>
+          <h2>No matching models.</h2>
+          <p>Try a shorter name or clear the filters.</p>
+        </div>
+      </div>
     </div>
     <div class="model-help">Can’t find your phone? <a href="#contact" class="link">Contact us</a></div>
   </div>
